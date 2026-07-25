@@ -2,7 +2,10 @@ import sys
 import os
 import subprocess
 import shlex
-from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QLineEdit, QListWidget, QListWidgetItem
+from PySide6.QtWidgets import (
+    QApplication, QWidget, QVBoxLayout, QLineEdit,
+    QListWidget, QListWidgetItem, QLabel,
+)
 from PySide6.QtCore import Qt, QEvent
 from PySide6.QtGui import QIcon
 
@@ -85,10 +88,16 @@ class Launcher(QWidget):
         self.layout = QVBoxLayout()
         self.setLayout(self.layout)
 
+        self.refresh_label = QLabel('')
+        self.refresh_label.setAlignment(Qt.AlignCenter)
+        self.refresh_label.setStyleSheet("color: #bd93f9; font-size: 12px;")
+
         self.search_bar = QLineEdit()
-        self.search_bar.setPlaceholderText('Search for applications...')
+        self.search_bar.setPlaceholderText('Search for applications... (Ctrl+R to refresh)')
         self.search_bar.textChanged.connect(self.filter_apps)
         self.layout.addWidget(self.search_bar)
+
+        self.layout.addWidget(self.refresh_label)
 
         self.app_list = QListWidget()
         self.app_list.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
@@ -120,6 +129,19 @@ class Launcher(QWidget):
         self.apps = get_applications_data()
         self.populate_apps()
         self.search_bar.setFocus()
+
+    def refresh_cache(self):
+        """Force rebuild the application cache and re-populate the list."""
+        self.refresh_label.setText('Refreshing applications...')
+        QApplication.processEvents()  # force UI update so user sees feedback
+
+        self.apps = get_applications_data()
+        self.populate_apps()
+
+        count = len(self.apps)
+        self.refresh_label.setText(f'Refreshed — {count} application(s) loaded')
+        self.search_bar.clear()
+        QApplication.processEvents()  # let the label render briefly
 
     def populate_apps(self):
         self.app_list.clear()
@@ -164,6 +186,8 @@ class Launcher(QWidget):
     def keyPressEvent(self, event):
         if event.key() == Qt.Key_Escape:
             QApplication.quit()
+        elif event.key() == Qt.Key_R and event.modifiers() & Qt.ControlModifier:
+            self.refresh_cache()
         elif event.key() == Qt.Key_Up:
             current_row = self.app_list.currentRow()
             # find previous visible item

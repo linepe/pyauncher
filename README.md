@@ -20,7 +20,6 @@ These instructions will get you a copy of the project up and running on your loc
 ### Prerequisites
 
 *   Python 3
-*   pip
 
 ## Installation
 
@@ -28,7 +27,7 @@ To install Pyauncher as a desktop application, follow these steps:
 
 1.  **Clone the repository and navigate to the project directory:**
     ```bash
-    git clone https://github.com/krasseboehmer/pyauncher.git
+    git clone https://github.com/your-username/pyauncher.git
     cd pyauncher
     ```
 
@@ -39,30 +38,6 @@ To install Pyauncher as a desktop application, follow these steps:
 
 3.  **You can now launch Pyauncher from your application menu.**
 
-## Usage
-
-The recommended way to run Pyauncher is by using the provided `launch.sh` script, which automatically handles the virtual environment.
-
-### Launching with `launch.sh`
-
-To run the application using the `launch.sh` script, simply execute it from the project root:
-
-```bash
-./launch.sh
-```
-
-This script will automatically use the Python interpreter from the `venv` directory to run `main.py`.
-
-### Launching by activating the virtual environment (Alternative)
-
-If you prefer to activate the virtual environment manually, you can do so with the following commands:
-
-```bash
-source venv/bin/activate
-python3 main.py
-```
-
-You can also create a desktop shortcut or a keybinding in your display manager to launch the application more easily.
 
 ## Uninstall
 
